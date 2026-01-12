@@ -1,10 +1,6 @@
 package ru.bsuedu.cad.sem2.lab5.server;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Subscription {
@@ -13,29 +9,35 @@ public class Subscription {
     private Long id;
 
     @Column(nullable = false)
-    private String clientName; // Имя клиента
+    private String clientName;
 
     @Column(nullable = false)
-    private String subscriptionType; // Тип абонемента
+    private String subscriptionType;
 
-    private String status; // Статус абонемента (активен или неактивен)
-
-    @Column(nullable = false)
-    private String startDate; // Дата начала абонемента
+    private String status = "ACTIVE"; // По умолчанию активен
 
     @Column(nullable = false)
-    private String expirationDate; // Дата окончания абонемента
+    private String startDate;
 
-    // Конструктор по умолчанию
+    @Column(nullable = false)
+    private String expirationDate;
+
+    // Конструкторы
     public Subscription() {}
 
-    // Конструктор с параметрами
+    public Subscription(String clientName, String subscriptionType, String startDate, String expirationDate) {
+        this.clientName = clientName;
+        this.subscriptionType = subscriptionType;
+        this.startDate = startDate;
+        this.expirationDate = expirationDate;
+    }
+
     public Subscription(String clientName, String subscriptionType, String startDate, String expirationDate, String status) {
         this.clientName = clientName;
         this.subscriptionType = subscriptionType;
         this.startDate = startDate;
         this.expirationDate = expirationDate;
-        this.status = status;
+        this.status = status != null ? status : "ACTIVE";
     }
 
     // Геттеры и сеттеры
@@ -85,5 +87,15 @@ public class Subscription {
 
     public void setExpirationDate(String expirationDate) {
         this.expirationDate = expirationDate;
+    }
+
+    @Override
+    public String toString() {
+        return "Subscription{" +
+                "id=" + id +
+                ", clientName='" + clientName + '\'' +
+                ", type='" + subscriptionType + '\'' +
+                ", status='" + status + '\'' +
+                '}';
     }
 }
